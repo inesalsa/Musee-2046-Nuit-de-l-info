@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F6EFE0;
+    color: #352315;
+    background-image:
+      radial-gradient(ellipse 85% 45% at 50% 0%, rgba(244, 200, 102, 0.36), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 12% 28%, rgba(232, 186, 98, 0.2), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 88% 58%, rgba(226, 174, 84, 0.2), transparent 60%),
+      linear-gradient(180deg, #FBF6EA 0%, #F4E9D4 48%, #ECE0C6 100%);
+    background-attachment: fixed;
+  }
+}
+
+.font-mythic {
+  font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+}
+
+.font-poetic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Texture pierre calcaire / travertin du Louvre */
+.marble-grain {
+  background-image:
+    radial-gradient(rgba(128, 92, 50, 0.055) 1px, transparent 0),
+    radial-gradient(rgba(186, 140, 72, 0.045) 1px, transparent 0);
+  background-size: 32px 32px, 19px 19px;
+  background-position: 0 0, 9px 11px;
+}
+
+/* Faisceaux de lumière solaire (symbole du savoir) */
+.sunbeam-shaft {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 232, 165, 0.42) 0%,
+    rgba(248, 214, 128, 0.16) 52%,
+    transparent 100%
+  );
+  transform-origin: top center;
+}
+
+/* Allée centrale en marbre doré */
+.gallery-walkway {
+  background: linear-gradient(
+    180deg,
+    rgba(218, 179, 110, 0.18) 0%,
+    rgba(202, 158, 86, 0.48) 12%,
+    rgba(191, 143, 68, 0.52) 50%,
+    rgba(202, 158, 86, 0.48) 88%,
+    rgba(218, 179, 110, 0.18) 100%
+  );
+}
+
+/* Lueur d'or filtrant entre les deux battants de chaque porte */
+.door-seam-glow {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 231, 155, 0.85) 35%,
+    rgba(255, 244, 200, 0.98) 50%,
+    rgba(255, 231, 155, 0.85) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px 3px rgba(242, 189, 78, 0.48);
+}
+
+@keyframes sun-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes glide-car {
+  0%, 100% {
+    transform: translateX(-14px);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes door-unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-12deg) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes mote-drift {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-16px) translateX(8px);
+    opacity: 0.85;
+  }
+}
+
+.svg-sunbeam {
+  animation: sun-pulse 6s ease-in-out infinite;
+}
+
+.svg-float-gentle {
+  animation: float-gentle 4.5s ease-in-out infinite;
+}
+
+.svg-glide {
+  animation: glide-car 7s ease-in-out infinite;
+}
+
+.svg-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-door-unfold {
+  animation: door-unfold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-mote {
+  animation: mote-drift 8s ease-in-out infinite;
+}
+
+/* Grandes portes battantes 3D de l'entrée du musée */
+.grand-doors-stage {
+  perspective: 1400px;
+}
+
+.grand-door-left {
+  transform-origin: left center;
+  transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.grand-door-right {
+  transform-origin: right center;
+  transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.grand-door-left.is-open {
+  transform: rotateY(-112deg);
+}
+
+.grand-door-right.is-open {
+  transform: rotateY(112deg);
+}
+
+/* Curseur de promenade doré */
+.gallery-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.gallery-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #D9BE8F 0%, #E7B95D 50%, #C88E32 100%);
+  border: 1px solid rgba(122, 82, 34, 0.35);
+}
+
+.gallery-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #FFF8E3 0%, #E7B650 55%, #9B6419 100%);
+  border: 2px solid #4B3019;
+  box-shadow: 0 2px 10px rgba(138, 90, 26, 0.45);
+  margin-top: -8px;
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+
+.gallery-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+.gallery-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #D9BE8F 0%, #E7B95D 50%, #C88E32 100%);
+  border: 1px solid rgba(122, 82, 34, 0.35);
+}
+
+.gallery-slider::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #FFF8E3 0%, #E7B650 55%, #9B6419 100%);
+  border: 2px solid #4B3019;
+  box-shadow: 0 2px 10px rgba(138, 90, 26, 0.45);
+  cursor: grab;
+}
+
+.accessible-mode .svg-sunbeam,
+.accessible-mode .svg-float-gentle,
+.accessible-mode .svg-glide,
+.accessible-mode .svg-spin-slow,
+.accessible-mode .animate-door-unfold,
+.accessible-mode .animate-mote {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-sunbeam,
+  .svg-float-gentle,
+  .svg-glide,
+  .svg-spin-slow,
+  .animate-door-unfold,
+  .animate-mote {
+    animation: none !important;
+  }
+}
